@@ -38,7 +38,7 @@ class Ucv1sessionsDataAggregatorInformation(object):
         'state': 'str',
         'postal_code': 'str',
         'country': 'str',
-        'service_providername': 'str'
+        'service_provider_name': 'str'
     }
 
     attribute_map = {
@@ -50,10 +50,10 @@ class Ucv1sessionsDataAggregatorInformation(object):
         'state': 'state',
         'postal_code': 'postalCode',
         'country': 'country',
-        'service_providername': 'serviceProvidername'
+        'service_provider_name': 'serviceProviderName'
     }
 
-    def __init__(self, aggregator_id=None, name=None, sub_merchant=None, street_address=None, city=None, state=None, postal_code=None, country=None, service_providername=None):
+    def __init__(self, aggregator_id=None, name=None, sub_merchant=None, street_address=None, city=None, state=None, postal_code=None, country=None, service_provider_name=None):
         """
         Ucv1sessionsDataAggregatorInformation - a model defined in Swagger
         """
@@ -66,7 +66,7 @@ class Ucv1sessionsDataAggregatorInformation(object):
         self._state = None
         self._postal_code = None
         self._country = None
-        self._service_providername = None
+        self._service_provider_name = None
 
         if aggregator_id is not None:
           self.aggregator_id = aggregator_id
@@ -84,14 +84,14 @@ class Ucv1sessionsDataAggregatorInformation(object):
           self.postal_code = postal_code
         if country is not None:
           self.country = country
-        if service_providername is not None:
-          self.service_providername = service_providername
+        if service_provider_name is not None:
+          self.service_provider_name = service_provider_name
 
     @property
     def aggregator_id(self):
         """
         Gets the aggregator_id of this Ucv1sessionsDataAggregatorInformation.
-        Value that identifies you as a payment aggregator. Get this value from the processor.    #### CyberSource through VisaNet The value for this field corresponds to the following data in the TC 33 capture file5: - Record: CP01 TCR6 - Position: 95-105 - Field: Payment Facilitator ID    This field is supported for Visa, Mastercard and Discover Transactions.    **FDC Compass**\\ This value must consist of uppercase characters. 
+        Value that identifies you as a payment aggregator. Get this value from the processor. 
 
         :return: The aggregator_id of this Ucv1sessionsDataAggregatorInformation.
         :rtype: str
@@ -102,7 +102,7 @@ class Ucv1sessionsDataAggregatorInformation(object):
     def aggregator_id(self, aggregator_id):
         """
         Sets the aggregator_id of this Ucv1sessionsDataAggregatorInformation.
-        Value that identifies you as a payment aggregator. Get this value from the processor.    #### CyberSource through VisaNet The value for this field corresponds to the following data in the TC 33 capture file5: - Record: CP01 TCR6 - Position: 95-105 - Field: Payment Facilitator ID    This field is supported for Visa, Mastercard and Discover Transactions.    **FDC Compass**\\ This value must consist of uppercase characters. 
+        Value that identifies you as a payment aggregator. Get this value from the processor. 
 
         :param aggregator_id: The aggregator_id of this Ucv1sessionsDataAggregatorInformation.
         :type: str
@@ -114,7 +114,7 @@ class Ucv1sessionsDataAggregatorInformation(object):
     def name(self):
         """
         Gets the name of this Ucv1sessionsDataAggregatorInformation.
-        Your payment aggregator business name.    **American Express Direct**\\ The maximum length of the aggregator name depends on the length of the sub-merchant name. The combined length for both values must not exceed 36 characters.\\    #### CyberSource through VisaNet With American Express, the maximum length of the aggregator name depends on the length of the sub-merchant name. The combined length for both values must not exceed 36 characters. The value for this field does not map to the TC 33 capture file5.    **FDC Compass**\\ This value must consist of uppercase characters. 
+        Your payment aggregator business name.  **American Express Direct**\\ The maximum length of the aggregator name depends on the length of the sub-merchant name. The combined length for both values must not exceed 36 characters.\\ 
 
         :return: The name of this Ucv1sessionsDataAggregatorInformation.
         :rtype: str
@@ -125,7 +125,7 @@ class Ucv1sessionsDataAggregatorInformation(object):
     def name(self, name):
         """
         Sets the name of this Ucv1sessionsDataAggregatorInformation.
-        Your payment aggregator business name.    **American Express Direct**\\ The maximum length of the aggregator name depends on the length of the sub-merchant name. The combined length for both values must not exceed 36 characters.\\    #### CyberSource through VisaNet With American Express, the maximum length of the aggregator name depends on the length of the sub-merchant name. The combined length for both values must not exceed 36 characters. The value for this field does not map to the TC 33 capture file5.    **FDC Compass**\\ This value must consist of uppercase characters. 
+        Your payment aggregator business name.  **American Express Direct**\\ The maximum length of the aggregator name depends on the length of the sub-merchant name. The combined length for both values must not exceed 36 characters.\\ 
 
         :param name: The name of this Ucv1sessionsDataAggregatorInformation.
         :type: str
@@ -250,7 +250,7 @@ class Ucv1sessionsDataAggregatorInformation(object):
     def country(self):
         """
         Gets the country of this Ucv1sessionsDataAggregatorInformation.
-        Acquirer country.
+        Acquirer country used for Payment Facilitator scenarios.
 
         :return: The country of this Ucv1sessionsDataAggregatorInformation.
         :rtype: str
@@ -261,7 +261,7 @@ class Ucv1sessionsDataAggregatorInformation(object):
     def country(self, country):
         """
         Sets the country of this Ucv1sessionsDataAggregatorInformation.
-        Acquirer country.
+        Acquirer country used for Payment Facilitator scenarios.
 
         :param country: The country of this Ucv1sessionsDataAggregatorInformation.
         :type: str
@@ -270,27 +270,27 @@ class Ucv1sessionsDataAggregatorInformation(object):
         self._country = country
 
     @property
-    def service_providername(self):
+    def service_provider_name(self):
         """
-        Gets the service_providername of this Ucv1sessionsDataAggregatorInformation.
+        Gets the service_provider_name of this Ucv1sessionsDataAggregatorInformation.
         Contains transfer service provider name.
 
-        :return: The service_providername of this Ucv1sessionsDataAggregatorInformation.
+        :return: The service_provider_name of this Ucv1sessionsDataAggregatorInformation.
         :rtype: str
         """
-        return self._service_providername
+        return self._service_provider_name
 
-    @service_providername.setter
-    def service_providername(self, service_providername):
+    @service_provider_name.setter
+    def service_provider_name(self, service_provider_name):
         """
-        Sets the service_providername of this Ucv1sessionsDataAggregatorInformation.
+        Sets the service_provider_name of this Ucv1sessionsDataAggregatorInformation.
         Contains transfer service provider name.
 
-        :param service_providername: The service_providername of this Ucv1sessionsDataAggregatorInformation.
+        :param service_provider_name: The service_provider_name of this Ucv1sessionsDataAggregatorInformation.
         :type: str
         """
 
-        self._service_providername = service_providername
+        self._service_provider_name = service_provider_name
 
     def to_dict(self):
         """

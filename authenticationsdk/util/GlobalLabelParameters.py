@@ -48,7 +48,22 @@ class GlobalLabelParameters:
     LOG_FILE_NAME_DEFAULT = "cybs"
     OLD_RUN_ENVIRONMENT_CONSTANTS = ["CYBERSOURCE.ENVIRONMENT.SANDBOX", "CYBERSOURCE.ENVIRONMENT.PRODUCTION", "CYBERSOURCE.IN.ENVIRONMENT.SANDBOX", "CYBERSOURCE.IN.ENVIRONMENT.PRODUCTION"]
     PROXY_PREFIX = "https"
-    HIDE_MERCHANT_CONFIG_PROPS = "merchantid,merchant_secretkey,merchant_keyid,key_alias,key_password,responseMlePrivateKeyFilePath,responseMlePrivateKeyFilePassword,responseMlePrivateKey"
+    HIDE_MERCHANT_CONFIG_PROPS = {
+        "merchantid",
+        "merchant_secretkey",
+        "merchant_keyid",
+        "key_alias",
+        "key_password",
+        "responseMlePrivateKeyFilePath",
+        "responseMlePrivateKeyFilePassword",
+        "responseMlePrivateKey",
+        "proxy_password",
+        "client_secret",
+        "ssl_key_password",
+        "access_token",
+        "refresh_token",
+        "private_key"
+    }
     FILE_NOT_FOUND = "File not found. Check path/filename entered. Entered path/filename : "
     SYSTEM_ERROR = "System error encountered while accessing file : "
     AUTH_ERROR = "Check Authentication Type (HTTP_Signature/JWT) in cybs.json."
@@ -111,5 +126,7 @@ class GlobalLabelParameters:
     DEFAULT_MAX_POOL_SIZE = 10
     DEFAULT_MAX_KEEP_ALIVE_DELAY = 300 # in seconds
     DEFAULT_MAX_KEEP_ALIVE_IDLE_WINDOW = 60 # in seconds
+    DEFAULT_CONNECT_TIMEOUT_SECONDS = 10
+    DEFAULT_READ_TIMEOUT_SECONDS = 60
     MLE_CACHE_KEY_IDENTIFIER_FOR_RESPONSE_PRIVATE_KEY = "response_mle_private_key"
     RESPONSE_MLE_P12_PFX_CACHE_IDENTIFIER = "_responseMleP12Pfx"

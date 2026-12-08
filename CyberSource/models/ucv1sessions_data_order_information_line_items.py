@@ -50,7 +50,7 @@ class Ucv1sessionsDataOrderInformationLineItems(object):
         'discount_applied': 'bool',
         'discount_rate': 'str',
         'invoice_number': 'str',
-        'tax_details': 'Upv1capturecontextsDataOrderInformationLineItemsTaxDetails',
+        'tax_details': 'Upv1capturecontextsDataOrderInformationTaxDetails',
         'fulfillment_type': 'str',
         'weight': 'str',
         'weight_identifier': 'str',
@@ -61,8 +61,9 @@ class Ucv1sessionsDataOrderInformationLineItems(object):
         'product_description': 'str',
         'gift_card_currency': 'str',
         'shipping_destination_types': 'str',
+        'shipping_preference': 'str',
         'gift': 'bool',
-        'passenger': 'Upv1capturecontextsDataOrderInformationLineItemsPassenger'
+        'passenger': 'Upv1capturecontextsDataOrderInformationPassenger'
     }
 
     attribute_map = {
@@ -97,11 +98,12 @@ class Ucv1sessionsDataOrderInformationLineItems(object):
         'product_description': 'productDescription',
         'gift_card_currency': 'giftCardCurrency',
         'shipping_destination_types': 'shippingDestinationTypes',
+        'shipping_preference': 'shippingPreference',
         'gift': 'gift',
         'passenger': 'passenger'
     }
 
-    def __init__(self, product_code=None, product_name=None, product_sku=None, quantity=None, unit_price=None, unit_of_measure=None, total_amount=None, tax_rate=None, shipping_country_code=None, tax_amount=None, tax_applied_after_discount=None, tax_status_indicator=None, tax_type_code=None, amount_includes_tax=None, type_of_supply=None, commodity_code=None, discount_amount=None, discount_applied=None, discount_rate=None, invoice_number=None, tax_details=None, fulfillment_type=None, weight=None, weight_identifier=None, weight_unit=None, reference_data_code=None, reference_data_number=None, unit_tax_amount=None, product_description=None, gift_card_currency=None, shipping_destination_types=None, gift=None, passenger=None):
+    def __init__(self, product_code=None, product_name=None, product_sku=None, quantity=None, unit_price=None, unit_of_measure=None, total_amount=None, tax_rate=None, shipping_country_code=None, tax_amount=None, tax_applied_after_discount=None, tax_status_indicator=None, tax_type_code=None, amount_includes_tax=None, type_of_supply=None, commodity_code=None, discount_amount=None, discount_applied=None, discount_rate=None, invoice_number=None, tax_details=None, fulfillment_type=None, weight=None, weight_identifier=None, weight_unit=None, reference_data_code=None, reference_data_number=None, unit_tax_amount=None, product_description=None, gift_card_currency=None, shipping_destination_types=None, shipping_preference=None, gift=None, passenger=None):
         """
         Ucv1sessionsDataOrderInformationLineItems - a model defined in Swagger
         """
@@ -137,6 +139,7 @@ class Ucv1sessionsDataOrderInformationLineItems(object):
         self._product_description = None
         self._gift_card_currency = None
         self._shipping_destination_types = None
+        self._shipping_preference = None
         self._gift = None
         self._passenger = None
 
@@ -202,6 +205,8 @@ class Ucv1sessionsDataOrderInformationLineItems(object):
           self.gift_card_currency = gift_card_currency
         if shipping_destination_types is not None:
           self.shipping_destination_types = shipping_destination_types
+        if shipping_preference is not None:
+          self.shipping_preference = shipping_preference
         if gift is not None:
           self.gift = gift
         if passenger is not None:
@@ -673,7 +678,7 @@ class Ucv1sessionsDataOrderInformationLineItems(object):
         Gets the tax_details of this Ucv1sessionsDataOrderInformationLineItems.
 
         :return: The tax_details of this Ucv1sessionsDataOrderInformationLineItems.
-        :rtype: Upv1capturecontextsDataOrderInformationLineItemsTaxDetails
+        :rtype: Upv1capturecontextsDataOrderInformationTaxDetails
         """
         return self._tax_details
 
@@ -683,7 +688,7 @@ class Ucv1sessionsDataOrderInformationLineItems(object):
         Sets the tax_details of this Ucv1sessionsDataOrderInformationLineItems.
 
         :param tax_details: The tax_details of this Ucv1sessionsDataOrderInformationLineItems.
-        :type: Upv1capturecontextsDataOrderInformationLineItemsTaxDetails
+        :type: Upv1capturecontextsDataOrderInformationTaxDetails
         """
 
         self._tax_details = tax_details
@@ -919,6 +924,29 @@ class Ucv1sessionsDataOrderInformationLineItems(object):
         self._shipping_destination_types = shipping_destination_types
 
     @property
+    def shipping_preference(self):
+        """
+        Gets the shipping_preference of this Ucv1sessionsDataOrderInformationLineItems.
+        Optional field that specifies how the shipping address is handled during PayPal checkout.  Possible values (case-sensitive): - `GET_FROM_FILE`: Uses the shipping address available from the customer's PayPal account. - `SET_PROVIDED_ADDRESS`: Uses the shipping address supplied in the `shipTo` object. The customer cannot change this address during PayPal checkout. A `shipTo` address must be provided when using this value; otherwise, PayPal will not be presented as an available payment option within Unified Checkout. - `NO_SHIPPING`: No shipping address is required. Use this value for transactions such as digital goods or services.  **Default behavior**  If `shippingPreference` is omitted: - If `requestShipping` = `false`, Unified Checkout uses `NO_SHIPPING`. - If `requestShipping` is `true` and a `shipTo` address is provided, Unified Checkout uses `SET_PROVIDED_ADDRESS`. - If `requestShipping` is `true` and no `shipTo` address is provided, Unified Checkout uses `GET_FROM_FILE`. 
+
+        :return: The shipping_preference of this Ucv1sessionsDataOrderInformationLineItems.
+        :rtype: str
+        """
+        return self._shipping_preference
+
+    @shipping_preference.setter
+    def shipping_preference(self, shipping_preference):
+        """
+        Sets the shipping_preference of this Ucv1sessionsDataOrderInformationLineItems.
+        Optional field that specifies how the shipping address is handled during PayPal checkout.  Possible values (case-sensitive): - `GET_FROM_FILE`: Uses the shipping address available from the customer's PayPal account. - `SET_PROVIDED_ADDRESS`: Uses the shipping address supplied in the `shipTo` object. The customer cannot change this address during PayPal checkout. A `shipTo` address must be provided when using this value; otherwise, PayPal will not be presented as an available payment option within Unified Checkout. - `NO_SHIPPING`: No shipping address is required. Use this value for transactions such as digital goods or services.  **Default behavior**  If `shippingPreference` is omitted: - If `requestShipping` = `false`, Unified Checkout uses `NO_SHIPPING`. - If `requestShipping` is `true` and a `shipTo` address is provided, Unified Checkout uses `SET_PROVIDED_ADDRESS`. - If `requestShipping` is `true` and no `shipTo` address is provided, Unified Checkout uses `GET_FROM_FILE`. 
+
+        :param shipping_preference: The shipping_preference of this Ucv1sessionsDataOrderInformationLineItems.
+        :type: str
+        """
+
+        self._shipping_preference = shipping_preference
+
+    @property
     def gift(self):
         """
         Gets the gift of this Ucv1sessionsDataOrderInformationLineItems.
@@ -947,7 +975,7 @@ class Ucv1sessionsDataOrderInformationLineItems(object):
         Gets the passenger of this Ucv1sessionsDataOrderInformationLineItems.
 
         :return: The passenger of this Ucv1sessionsDataOrderInformationLineItems.
-        :rtype: Upv1capturecontextsDataOrderInformationLineItemsPassenger
+        :rtype: Upv1capturecontextsDataOrderInformationPassenger
         """
         return self._passenger
 
@@ -957,7 +985,7 @@ class Ucv1sessionsDataOrderInformationLineItems(object):
         Sets the passenger of this Ucv1sessionsDataOrderInformationLineItems.
 
         :param passenger: The passenger of this Ucv1sessionsDataOrderInformationLineItems.
-        :type: Upv1capturecontextsDataOrderInformationLineItemsPassenger
+        :type: Upv1capturecontextsDataOrderInformationPassenger
         """
 
         self._passenger = passenger
